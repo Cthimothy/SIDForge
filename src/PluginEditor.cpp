@@ -207,7 +207,7 @@ SIDForgeEditor::Knob& SIDForgeEditor::knob (const String& id, const String& text
 {
     auto k = std::make_unique<Knob>();
     k->slider.setSliderStyle (style);
-    k->slider.setTextBoxStyle (Slider::TextBoxBelow, false, 84, 18);
+    k->slider.setTextBoxStyle (Slider::TextBoxBelow, false, 62, 18);
     k->slider.setTooltip (tip);
     k->attachment = std::make_unique<APVTS::SliderAttachment> (proc.state, id, k->slider);
     addAndMakeVisible (k->slider);
@@ -343,6 +343,7 @@ void SIDForgeEditor::placeKnobs (Rectangle<int> area, std::initializer_list<cons
         auto cell = area.removeFromLeft (w);
         auto& k = *knobs[id];
         k.label.setBounds (cell.removeFromTop (16));
+        k.slider.setTextBoxStyle (Slider::TextBoxBelow, false, jmin (84, cell.getWidth() - 6), 18);
         k.slider.setBounds (cell.reduced (2, 0));
     }
 }
@@ -403,9 +404,8 @@ void SIDForgeEditor::resized()
         top.removeFromLeft (8);
         choices[PID::filterMode]->box.setBounds (top.removeFromLeft (150));
         flt.removeFromTop (6);
-        auto r1 = flt.removeFromTop (flt.getHeight() / 2);
-        placeKnobs (r1, { PID::cutoff, PID::resonance, PID::fltEnvAmt });
-        placeKnobs (flt, { PID::fltEnvTime, PID::fltLfoDepth, PID::fltLfoSpeed });
+        placeKnobs (flt, { PID::cutoff, PID::resonance, PID::fltEnvAmt,
+                           PID::fltEnvTime, PID::fltLfoDepth, PID::fltLfoSpeed });
     }
 
     area.removeFromTop (8);

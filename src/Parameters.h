@@ -64,7 +64,7 @@ namespace Choices
 {
     inline const juce::StringArray chip        { "MOS 6581", "MOS 8580" };
     inline const juce::StringArray voiceMode   { "Mono", "Poly" };
-    inline const juce::StringArray polyphony   { "3 voices (1 SID)", "6 voices (2 SIDs)", "9 voices (3 SIDs)", "12 voices (4 SIDs)" };
+    inline const juce::StringArray polyphony   { "3 (1 SID)", "6 (2 SIDs)", "9 (3 SIDs)", "12 (4 SIDs)" };
     inline const juce::StringArray tickRate    { "50 Hz (PAL)", "60 Hz (NTSC)", "100 Hz (2x)", "200 Hz (4x)" };
     inline const juce::StringArray filterMode  { "Low pass", "Band pass", "High pass", "Notch (LP+HP)", "LP+BP", "BP+HP", "LP+BP+HP" };
     inline const juce::StringArray arpChord    { "Off", "Octave", "Power (1-5-8)", "Major", "Minor", "Major 7", "Minor 7",

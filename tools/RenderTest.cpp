@@ -89,6 +89,20 @@ int main (int argc, char** argv)
                 writer->writeFromAudioSampleBuffer (out, 0, totalSamples);
     }
 
+    // Snapshot of the editor UI (preset 0 and the Kick Drum, to show the wave table lit up)
+    for (int p : { 0, 8 })
+    {
+        proc.setCurrentProgram (p);
+        std::unique_ptr<AudioProcessorEditor> editor (proc.createEditor());
+        editor->setVisible (true);
+        if (auto* t = dynamic_cast<Timer*> (editor.get())) t->stopTimer();
+        auto img = editor->createComponentSnapshot (editor->getLocalBounds(), true, 1.0f);
+        auto file = outDir.getChildFile ("ui_preset" + String (p) + ".png");
+        file.deleteFile();
+        if (auto os = file.createOutputStream())
+            PNGImageFormat().writeImageToStream (img, *os);
+    }
+
     std::printf ("\n%d preset(s) need checking. WAVs in %s\n", failures, outDir.getFullPathName().toRawUTF8());
     return failures == 0 ? 0 : 1;
 }
