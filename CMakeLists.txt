@@ -93,3 +93,11 @@ target_link_libraries(SIDForgeRender PRIVATE
     juce::juce_audio_utils
     juce::juce_audio_formats
     juce::juce_recommended_config_flags)
+
+# Loads the built VST3 binary like a DAW would and checks it makes sound
+juce_add_console_app(SIDForgeHostTest PRODUCT_NAME "SIDForgeHostTest")
+target_sources(SIDForgeHostTest PRIVATE tools/HostTest.cpp)
+target_compile_definitions(SIDForgeHostTest PRIVATE
+    JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_PLUGINHOST_VST3=1)
+target_link_libraries(SIDForgeHostTest PRIVATE
+    juce::juce_audio_processors juce::juce_recommended_config_flags)
