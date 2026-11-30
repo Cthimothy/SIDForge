@@ -1,5 +1,7 @@
 # SIDForge
 
+![SIDForge screenshot](docs/screenshot.png)
+
 A Commodore 64 SID chip instrument for Bitwig Studio (and any other DAW), built for Windows 11.
 Runs as a **VST3**, a **CLAP** plugin, or a **standalone app**.
 
